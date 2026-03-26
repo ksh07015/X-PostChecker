@@ -185,7 +185,6 @@ document.addEventListener('DOMContentLoaded', () => {
             textarea.setSelectionRange(newPos, newPos);
             
             updateUI();
-            emojiPicker.classList.add('hidden');
         });
     }
 

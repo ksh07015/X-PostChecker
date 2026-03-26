@@ -41,8 +41,10 @@ body {
     background-color: var(--card-bg);
     border-radius: 16px;
     border: 1px solid var(--border-color);
-    overflow: hidden;
+    overflow: visible; /* Prevent emoji-picker from being clipped */
     box-shadow: 0 8px 16px rgba(255, 255, 255, 0.05);
+    position: relative;
+    z-index: 100; /* Ensure it stays above helper-tools for emoji picker */
 }
 
 .tweet-header {
@@ -518,7 +520,7 @@ emoji-picker {
     position: absolute;
     top: 40px;
     left: 0;
-    z-index: 1000;
+    z-index: 9999; /* Higher priority */
     --background: #16181c;
     --border-color: #333639;
     --button-hover-background: rgba(29, 155, 240, 0.1);
