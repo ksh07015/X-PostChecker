@@ -1,0 +1,538 @@
+:root {
+    --bg-color: #000000;
+    --card-bg: #000000;
+    --text-color: #e7e9ea;
+    --text-muted: #71767b;
+    --primary-color: #1d9bf0;
+    --primary-hover: #1a8cd8;
+    --border-color: #333639;
+    --error-color: #f4212e;
+    --warning-color: #ffd400;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tweet-box {
+    background-color: var(--card-bg);
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(255, 255, 255, 0.05);
+}
+
+.tweet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+}
+
+.close-btn, .drafts-btn {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.account-mode {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--primary-color);
+    border-radius: 9999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: background 0.2s;
+}
+
+.account-mode:hover {
+    background-color: rgba(231, 233, 234, 0.1);
+}
+
+.close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.2s;
+}
+
+.close-btn:hover {
+    background-color: rgba(231, 233, 234, 0.1);
+}
+
+.drafts-btn {
+    color: var(--primary-color);
+    padding: 0 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.tweet-content {
+    display: flex;
+    padding: 0 16px 12px 16px;
+}
+
+.avatar-section {
+    margin-right: 12px;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.input-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+textarea {
+    width: 100%;
+    min-height: 120px;
+    max-height: 450px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 20px;
+    line-height: 24px;
+    resize: none;
+    padding-top: 12px;
+    outline: none;
+    font-family: inherit;
+    overflow-y: auto;
+}
+
+textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.audience-setting {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 0;
+    cursor: pointer;
+    border-radius: 9999px;
+    width: fit-content;
+}
+
+.audience-setting:hover {
+    background-color: rgba(29, 155, 240, 0.1);
+    margin-left: -8px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.divider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin-bottom: 12px;
+}
+
+.tweet-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.icons {
+    display: flex;
+    gap: 0;
+    margin-left: -8px;
+}
+
+.icons button {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.2s;
+    font-size: 16px;
+}
+
+.icons button:hover {
+    background-color: rgba(29, 155, 240, 0.1);
+}
+
+.right-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.progress-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.progress-ring__circle, .progress-ring__circle-bg {
+    transform: rotate(-90deg);
+    transform-origin: center;
+}
+
+.progress-ring__circle {
+    transition: stroke-dashoffset 0.35s, stroke 0.35s;
+    stroke-dasharray: 75.39; /* 2 * PI * 12 */
+    stroke-dashoffset: 75.39;
+}
+
+#progress-fill-rect {
+    transition: height 0.3s, y 0.3s, opacity 0.3s;
+}
+
+#progress-fill-rect.hidden {
+    opacity: 0;
+}
+
+#progress-ring-border.hidden {
+    opacity: 0;
+}
+
+.char-count-num {
+    font-size: 13px;
+    color: var(--text-color);
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0.8;
+}
+
+.char-count-num.hidden {
+    display: none;
+}
+
+.char-count-num.warning {
+    color: var(--warning-color);
+}
+
+.char-count-num.error {
+    color: var(--error-color);
+}
+
+.v-divider {
+    width: 1px;
+    height: 30px;
+    background-color: var(--border-color);
+}
+
+.add-btn {
+    background: none;
+    border: 1px solid var(--border-color);
+    color: var(--primary-color);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+}
+
+.tweet-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.tweet-btn:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+}
+
+.tweet-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* Helper Tools */
+.helper-tools {
+    display: flex;
+    gap: 12px;
+}
+
+.tool-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-color);
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.tool-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.tool-btn.primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.tool-btn.primary:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Pro Tools */
+.pro-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px dashed var(--border-color);
+}
+
+.pro-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.pro-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.pro-btn {
+    background: #333639;
+    color: #e7e9ea;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.pro-btn:hover {
+    background: #444;
+}
+
+/* AI Config */
+.ai-config {
+    display: flex;
+    gap: 8px;
+    margin-top: -10px;
+}
+
+.ai-config.hidden { display: none; }
+
+.ai-config input {
+    flex: 1;
+    background: #16181c;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: white;
+    font-size: 12px;
+}
+
+.ai-config button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Spell Results */
+.spell-results {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.spell-results.hidden {
+    display: none;
+}
+
+.spell-results h3 {
+    margin-bottom: 16px;
+    font-size: 18px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+}
+
+.results-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Result Item Styling */
+.result-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 16px;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary-color);
+    margin-bottom: 12px;
+    transition: transform 0.2s;
+}
+
+.result-item:hover {
+    transform: scale(1.01);
+}
+
+.result-tag {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.tag-error { color: var(--error-color); }
+.tag-warning { color: var(--warning-color); }
+
+.original-text {
+    text-decoration: line-through;
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.fixed-text {
+    color: var(--text-color);
+    font-weight: 500;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.apply-btn {
+    background-color: rgba(29, 155, 240, 0.1);
+    color: var(--primary-color);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.apply-btn:hover {
+    background-color: rgba(29, 155, 240, 0.2);
+}
+
+.copy-success-btn {
+    background-color: #00ba7c !important;
+    border-color: #00ba7c !important;
+    color: white !important;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.shake {
+    animation: shake 0.2s ease-in-out 0s 2;
+}
+
+/* Emoji Picker Styles */
+emoji-picker {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    z-index: 1000;
+    --background: #16181c;
+    --border-color: #333639;
+    --button-hover-background: rgba(29, 155, 240, 0.1);
+    --indicator-color: #1d9bf0;
+    --input-border-color: #333639;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+}
+
+emoji-picker.hidden {
+    display: none;
+}
+
+#premium-badge.hidden, .hidden {
+    display: none !important;
+}
